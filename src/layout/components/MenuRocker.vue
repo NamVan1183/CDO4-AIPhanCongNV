@@ -46,7 +46,15 @@
                         </a>
                     </li>
                 </router-link>
-
+                <router-link to="/admin/Bao-cao">
+                    <li class="nav-item text-center">
+                        <a href="/admin/Bao-cao"
+                            class="nav-link d-flex justify-content-center align-items-center gap-1">
+                            <div class="parent-icon d-flex"><i class="fa-regular fa-file-alt"></i></div>
+                            <div class="menu-title">Báo cáo</div>
+                        </a>
+                    </li>
+                </router-link>
                 <li class="nav-item dropdown">
                     <a href="javascript:;" class="nav-link dropdown-toggle dropdown-toggle-nocaret"
                         data-bs-toggle="dropdown">
@@ -56,14 +64,15 @@
                     <ul class="dropdown-menu">
                         <router-link to="/admin/AI-phan-cong">
                             <li>
-                            <a class="dropdown-item" href="index.html"><i class="bx bx-right-arrow-alt"></i>Bảng đề xuất</a>
-                        </li>
+                                <a class="dropdown-item" href="index.html"><i class="bx bx-right-arrow-alt"></i>Bảng đề
+                                    xuất</a>
+                            </li>
                         </router-link>
                         <router-link to="/admin/AI-chinh-thuc">
                             <li>
-                            <a class="dropdown-item" href="index2.html"><i
-                                    class="bx bx-right-arrow-alt"></i>Bảng chính thức</a>
-                        </li>
+                                <a class="dropdown-item" href="index2.html"><i class="bx bx-right-arrow-alt"></i>Bảng
+                                    chính thức</a>
+                            </li>
                         </router-link>
                     </ul>
                 </li>

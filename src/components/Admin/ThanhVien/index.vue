@@ -1,68 +1,66 @@
 <template>
     <div>
         <div class="row">
-            <h2 class="text-center text-primary mb-3"><b><i>QUẢN LÝ ĐỘI NGŨ DỰ ÁN</i></b></h2>
-            <div class="col-gl-12">
-                <div class="card">
-                    <div class="card-header text-center bg-primary">
-                        <h5 class="text-white mb-0">BỘ LỌC THÀNH VIÊN</h5>
-                    </div>
-                    <div class="card-body">
-                        <div class="row g-2 align-items-end mb-3">
-                            
-
-                            <div class="col-12 col-sm-6 col-md-4 col-lg">
-                                <label class="form-label mb-1"><b>Tên thành viên</b></label>
-                                <input type="text" class="form-control" placeholder="Nhập tên nhiệm vụ">
-                            </div>
-                            <div class="col-12 col-sm-6 col-md-4 col-lg">
-                                <label class="form-label mb-1"><b>Kỹ năng</b></label>
-                                <input type="text" class="form-control" placeholder="Nhập kỹ năng">
-                            </div>
-
-                            <div class="col-12 col-sm-6 col-md-4 col-lg">
-                                <label class="form-label mb-1"><b>Trình độ kỹ năng</b></label>
-                                <select class="form-select" aria-label="Default select example">
-                                    <option selected>Trình độ kỹ năng</option>
-                                    <option value="1">Trung bình</option>
-                                    <option value="2">Thấp</option>
-                                    <option value="3">Cao</option>
+            <div class="card" style="width: 100%;">
+                <div class="card-body">
+                    <h2 class="text-center text-primary mb-3"><b><i>ĐỘI NGŨ</i></b></h2>
+                    <div class="d-flex justify-content-center">
+                        <div class="d-flex flex-row mb-3">
+                            <div class="p-2"><label class="form-label mb-1 mt-2"><b>Chọn dự án: </b></label></div>
+                            <div class="p-2">
+                                <select style="width: 800px;" class="form-select" aria-label="Default select example">
+                                    <option selected>Dự án thi công xây dựng</option>
+                                    <option value="1">Dự án phát triển phần mềm</option>
+                                    <option value="2">Dự án thiết kế đồ họa</option>
                                 </select>
-                            </div>
-                            <div class="col-12 col-sm-6 col-md-4 col-lg">
-                                <label class="form-label mb-1"><b>Điểm tải</b></label>
-                                <select class="form-select" aria-label="Default select example">
-                                    <option selected>Chọn trạng thái điểm tải</option>
-                                    <option value="1">Bận</option>
-                                    <option value="2">Rảnh</option>
-                                </select>
-                            </div>
-                            <div class="col-12 col-sm-6 col-md-4 col-lg-auto d-flex gap-2">
-                                <button type="button" class="btn btn-secondary flex-fill flex-lg-grow-0">
-                                    <i class="fa-solid fa-arrow-rotate-right me-1"></i>Làm mới
-                                </button>
-                                <button type="button" class="btn btn-success flex-fill flex-lg-grow-0">
-                                    <i class="fa-solid fa-magnifying-glass me-1"></i>Tìm kiếm
-                                </button>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
-
+           
             <div class="col-lg-12 col-md-12">
                 <div class="card">
-                    <div class="card-header bg-primary d-flex align-items-center">
-                        <div style="min-width: 170px;"></div>
-                        <div class="flex-fill text-center">
-                            <h5 class="text-white mb-0">DANH SÁCH THÀNH VIÊN</h5>
-                        </div>
-                        <div class="d-flex gap-2" style="min-width: 170px; justify-content: flex-end;">
+                    <div class="card-header bg-primary align-items-center">
+                        <div class="row">
+                            <div class="col-lg-5 text-center d-flex align-items-center">
+                                <h5 class=" text-white mb-0">DANH SÁCH THÀNH VIÊN</h5>
+                                <button type="button" class="mt-1 ms-3 btn btn-warning" data-bs-toggle="modal"
+                                    data-bs-target="#themmoi"><i class="fa-solid fa-folder-plus"></i>Thêm thành viên
+                                </button>
+                            </div>
+                            <div class=" mt-2 col-lg-4 text-white">
 
-                            <button type="button" class="btn btn-warning" data-bs-toggle="modal"
-                                data-bs-target="#themmoi"><i class="fa-solid fa-folder-plus"></i>Thêm thành
-                                viên</button>
+                                <div class=" d-flex justify-content-end">
+                                    <div class="mt-2 ms-5 me-2">
+                                        Xắp sếp theo:
+                                    </div>
+                                    <div>
+                                        <button type="button" class="btn btn-secondary">
+                                            Số lượng nhiệm vụ
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-2 col-lg-3">
+                                <div class="d-flex align-items-center text-white">
+                                    <div class="me-2">
+                                        Lọc theo:
+                                    </div>
+                                    <div>
+                                        <select class="form-select" aria-label="Default select example">
+                                            <option selected>Rảnh</option>
+                                            <option value="1">Bận</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="ms-5">
+                                        <button type="button" class="btn btn-warning"><i
+                                                class="fa-solid fa-arrows-rotate"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="card-body p-0">
@@ -70,9 +68,10 @@
                             <table class="table table-bordered table-hover table-striped mb-0">
                                 <thead class="table-primary sticky-top">
                                     <tr class="text-center">
-                                        <th>Mã  thành viên</th>
-                                        <th>Tên  thành viên</th>
-                                        <th>Kỹ năng</th>
+                                        <th>Mã đội ngũ</th>
+                                        <th>Mã thành viên</th>
+                                        <th>Tên thành viên</th>
+                                        <th>Số lượng nhiệm vụ</th>
                                         <th>Trình độ kỹ năng</th>
                                         <th>Điểm tải</th>
                                         <th>Thao tác</th>
@@ -80,10 +79,11 @@
                                 </thead>
                                 <tbody class="align-middle text-center text-capitalize text-nowrap">
                                     <tr class="text-center">
+                                        <td>DN001</td>
                                         <td>TV001</td>
                                         <td>Nguyễn Văn An</td>
+                                        <td>5</td>
                                         <td>Lập trình Vue.js</td>
-                                        <td class="text-danger"><b>Cao</b></td>
                                         <td class="text-success"><b>Rảnh</b></td>
                                         <td style="width: 170px;">
                                             <span><button style="width: 50px;" type="button"
@@ -99,29 +99,11 @@
                                         </td>
                                     </tr>
                                     <tr class="text-center">
-                                        <td>TV002</td>
-                                        <td>Trần Thị Bình</td>
-                                        <td>Thiết kế UI/UX</td>
-                                        <td class="text-warning"><b>Trung bình</b></td>
-                                        <td class="text-danger"><b>Bận</b></td>
-                                        <td style="width: 170px;">
-                                            <span><button style="width: 50px;" type="button"
-                                                    class="me-2 btn btn-outline-primary" data-bs-toggle="modal"
-                                                    data-bs-target="#update"><i
-                                                        class="fa-regular fa-pen-to-square"></i></button>
-                                            </span>
-                                            <span><button style="width: 50px;" type="button"
-                                                    class="btn btn-outline-danger" data-bs-toggle="modal"
-                                                    data-bs-target="#delete"><i
-                                                        class="fa-regular fa-trash-can"></i></button>
-                                            </span>
-                                        </td>
-                                    </tr>
-                                    <tr class="text-center">
-                                        <td>TV003</td>
-                                        <td>Phạm Minh Quân</td>
-                                        <td>Kiểm thử phần mềm</td>
-                                        <td class="text-danger"><b>Cao</b></td>
+                                        <td>DN001</td>
+                                        <td>TV001</td>
+                                        <td>Nguyễn Văn An</td>
+                                        <td>5</td>
+                                        <td>Lập trình Vue.js</td>
                                         <td class="text-success"><b>Rảnh</b></td>
                                         <td style="width: 170px;">
                                             <span><button style="width: 50px;" type="button"
@@ -137,10 +119,11 @@
                                         </td>
                                     </tr>
                                     <tr class="text-center">
-                                        <td>TV004</td>
-                                        <td>Nguyễn Thị Huyền</td>
-                                        <td>Quản lý dự án</td>
-                                        <td class="text-warning"><b>Trung bình</b></td>
+                                        <td>DN001</td>
+                                        <td>TV001</td>
+                                        <td>Nguyễn Văn An</td>
+                                        <td>5</td>
+                                        <td>Lập trình Vue.js</td>
                                         <td class="text-success"><b>Rảnh</b></td>
                                         <td style="width: 170px;">
                                             <span><button style="width: 50px;" type="button"
@@ -156,10 +139,11 @@
                                         </td>
                                     </tr>
                                     <tr class="text-center">
-                                        <td>TV005</td>
-                                        <td>Đặng Văn Nam</td>
-                                        <td>Phân tích dữ liệu</td>
-                                        <td class="text-primary"><b>Thấp</b></td>
+                                        <td>DN001</td>
+                                        <td>TV001</td>
+                                        <td>Nguyễn Văn An</td>
+                                        <td>5</td>
+                                        <td>Lập trình Vue.js</td>
                                         <td class="text-success"><b>Rảnh</b></td>
                                         <td style="width: 170px;">
                                             <span><button style="width: 50px;" type="button"
@@ -175,29 +159,11 @@
                                         </td>
                                     </tr>
                                     <tr class="text-center">
-                                        <td>TV006</td>
-                                        <td>Phan Thị Lan</td>
-                                        <td>Quản trị hệ thống</td>
-                                        <td class="text-danger"><b>Cao</b></td>
-                                        <td class="text-danger"><b>Bận</b></td>
-                                        <td style="width: 170px;">
-                                            <span><button style="width: 50px;" type="button"
-                                                    class="me-2 btn btn-outline-primary" data-bs-toggle="modal"
-                                                    data-bs-target="#update"><i
-                                                        class="fa-regular fa-pen-to-square"></i></button>
-                                            </span>
-                                            <span><button style="width: 50px;" type="button"
-                                                    class="btn btn-outline-danger" data-bs-toggle="modal"
-                                                    data-bs-target="#delete"><i
-                                                        class="fa-regular fa-trash-can"></i></button>
-                                            </span>
-                                        </td>
-                                    </tr>
-                                    <tr class="text-center">
-                                        <td>TV007</td>
-                                        <td>Trịnh Thanh Hòa</td>
-                                        <td>Thiết kế Frontend</td>
-                                        <td class="text-warning"><b>Trung bình</b></td>
+                                        <td>DN001</td>
+                                        <td>TV001</td>
+                                        <td>Nguyễn Văn An</td>
+                                        <td>5</td>
+                                        <td>Lập trình Vue.js</td>
                                         <td class="text-success"><b>Rảnh</b></td>
                                         <td style="width: 170px;">
                                             <span><button style="width: 50px;" type="button"
@@ -213,48 +179,11 @@
                                         </td>
                                     </tr>
                                     <tr class="text-center">
-                                        <td>TV008</td>
-                                        <td>Hà Thị Minh</td>
-                                        <td>Hỗ trợ người dùng</td>
-                                        <td class="text-danger"><b>Cao</b></td>
-                                        <td class="text-success"><b>Rảnh</b></td>
-                                        <td style="width: 170px;">
-                                            <span><button style="width: 50px;" type="button"
-                                                    class="me-2 btn btn-outline-primary" data-bs-toggle="modal"
-                                                    data-bs-target="#update"><i
-                                                        class="fa-regular fa-pen-to-square"></i></button>
-                                            </span>
-                                            <span><button style="width: 50px;" type="button"
-                                                    class="btn btn-outline-danger" data-bs-toggle="modal"
-                                                    data-bs-target="#delete"><i
-                                                        class="fa-regular fa-trash-can"></i></button>
-                                            </span>
-                                        </td>
-                                    </tr>
-                                    <tr class="text-center">
-                                        <td>TV009</td>
-                                        <td>Võ Văn Trung</td>
-                                        <td>DevOps</td>
-                                        <td class="text-warning"><b>Trung bình</b></td>
-                                        <td class="text-danger"><b>Bận</b></td>
-                                        <td style="width: 170px;">
-                                            <span><button style="width: 50px;" type="button"
-                                                    class="me-2 btn btn-outline-primary" data-bs-toggle="modal"
-                                                    data-bs-target="#update"><i
-                                                        class="fa-regular fa-pen-to-square"></i></button>
-                                            </span>
-                                            <span><button style="width: 50px;" type="button"
-                                                    class="btn btn-outline-danger" data-bs-toggle="modal"
-                                                    data-bs-target="#delete"><i
-                                                        class="fa-regular fa-trash-can"></i></button>
-                                            </span>
-                                        </td>
-                                    </tr>
-                                    <tr class="text-center">
-                                        <td>TV010</td>
-                                        <td>Ngô Thị Hạnh</td>
-                                        <td>Phân tích hệ thống</td>
-                                        <td class="text-danger"><b>Cao</b></td>
+                                        <td>DN001</td>
+                                        <td>TV001</td>
+                                        <td>Nguyễn Văn An</td>
+                                        <td>5</td>
+                                        <td>Lập trình Vue.js</td>
                                         <td class="text-success"><b>Rảnh</b></td>
                                         <td style="width: 170px;">
                                             <span><button style="width: 50px;" type="button"
@@ -316,9 +245,6 @@
                     <div class="modal-body">
                         <div class="row gx-3">
                             <div class="col-lg-6">
-
-                                <label class="mt-2"><b>Mã thành viên</b></label>
-                                <input type="text" class="form-control" placeholder="">
 
                                 <label class="mt-2"><b>Tên thành viên</b></label>
                                 <input type="text" class="form-control" placeholder="">

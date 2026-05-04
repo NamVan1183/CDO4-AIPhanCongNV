@@ -1,6 +1,5 @@
 <template>
     <div class="login-page">
-        <!-- Left Panel: Branding (giữ nguyên) -->
         <div class="left-panel">
             <div class="brand-content">
                 <div class="logo-wrap">
@@ -31,7 +30,6 @@
             </div>
         </div>
 
-        <!-- Right Panel: Register Form -->
         <div class="right-panel">
             <div class="form-card">
                 <div class="form-header">
@@ -41,7 +39,23 @@
                 </div>
 
                 <form @submit.prevent="handleRegister" class="login-form">
-                    <!-- Họ + Tên -->
+
+                    <!-- Chức vụ -->
+                    <div class="field-group">
+                        <label>Chức vụ</label>
+                        <div class="radio-group">
+                            <label class="radio-item">
+                                <input type="radio" name="radioDefault" id="radioDefault1" v-model="form.role" value="manager" />
+                                <span>Quản lý</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="radioDefault" id="radioDefault2" v-model="form.role" value="staff" checked />
+                                <span>Nhân viên</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Họ & Tên -->
                     <div class="row-2">
                         <div class="field-group" :class="{ focused: focus.firstName, error: errors.firstName }">
                             <label>Họ</label>
@@ -75,23 +89,14 @@
                     </div>
 
                     <!-- SĐT -->
-                    <div class="row-full" style="width: 100%;">
-                        <div class="field-group" :class="{ focused: focus.phone, error: errors.phone }"
-                            style="width: 100%;">
-                            <label>Số điện thoại</label>
-                            <div class="input-wrap" style="width: 100%;">
-                                <i class="fa-solid fa-phone input-icon"></i>
-                                <input v-model="form.phone" type="tel" placeholder="0901 234 567"
-                                    @focus="focus.phone = true" @blur="focus.phone = false" style="width: 100%;" />
-                            </div>
-                            <span class="err-msg" v-if="errors.phone">{{ errors.phone }}</span>
+                    <div class="field-group" :class="{ focused: focus.phone, error: errors.phone }">
+                        <label>Số điện thoại</label>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-phone input-icon"></i>
+                            <input v-model="form.phone" type="tel" placeholder="0901 234 567"
+                                @focus="focus.phone = true" @blur="focus.phone = false" />
                         </div>
-                    </div>
-
-                    <div class="row-full" style="width: 100%;">
-                        <div class="field-group" :class="{ focused: focus.department, error: errors.department }">
-                            <span class="err-msg" v-if="errors.department">{{ errors.department }}</span>
-                        </div>
+                        <span class="err-msg" v-if="errors.phone">{{ errors.phone }}</span>
                     </div>
 
                     <!-- Mật khẩu -->
@@ -106,7 +111,6 @@
                                 <i :class="showPass ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye'"></i>
                             </button>
                         </div>
-                        <!-- Strength bar -->
                         <div class="strength-bar" v-if="form.password">
                             <span v-for="i in 4" :key="i" :class="strengthClass(i)"></span>
                         </div>
@@ -129,16 +133,6 @@
                         <span class="err-msg" v-if="errors.confirmPassword">{{ errors.confirmPassword }}</span>
                     </div>
 
-                    <!-- Điều khoản -->
-                    <div class="terms-row">
-                        <input type="checkbox" id="terms" v-model="form.agree" />
-                        <label for="terms">
-                            Tôi đồng ý với <a href="#">Điều khoản dịch vụ</a> và <a href="#">Chính sách bảo mật</a> của
-                            NovaPM
-                        </label>
-                    </div>
-                    <span class="err-msg" v-if="errors.agree">{{ errors.agree }}</span>
-
                     <!-- Submit -->
                     <button type="submit" class="btn-login" :class="{ loading: isLoading }">
                         <span v-if="!isLoading">
@@ -154,8 +148,8 @@
                     </div>
                 </form>
 
-                <p class="login-link">
-                    Đã có tài khoản? <a href="/login">Đăng nhập ngay</a>
+                <p class="mt-2">
+                    Bạn đã có tài khoản? <a href="/admin/dang-nhap">Đăng nhập ngay</a>
                 </p>
             </div>
         </div>
@@ -169,18 +163,18 @@ export default {
     data() {
         return {
             form: {
+                role: 'staff',
                 firstName: '',
                 lastName: '',
                 email: '',
                 phone: '',
-                department: '',
                 password: '',
                 confirmPassword: '',
                 agree: false,
             },
             focus: {
                 firstName: false, lastName: false, email: false,
-                phone: false, department: false, password: false, confirmPassword: false,
+                phone: false, password: false, confirmPassword: false,
             },
             errors: {},
             showPass: false,
@@ -227,7 +221,6 @@ export default {
             else if (this.form.password.length < 6) e.password = 'Mật khẩu phải có ít nhất 6 ký tự.'
             if (!this.form.confirmPassword) e.confirmPassword = 'Vui lòng xác nhận mật khẩu.'
             else if (this.form.password !== this.form.confirmPassword) e.confirmPassword = 'Mật khẩu xác nhận không khớp.'
-            if (!this.form.agree) e.agree = 'Bạn cần đồng ý với điều khoản dịch vụ.'
             this.errors = e
             return Object.keys(e).length === 0
         },
@@ -238,8 +231,6 @@ export default {
             this.isLoading = true
             await new Promise(r => setTimeout(r, 1500))
             this.isLoading = false
-            // TODO: Gọi API đăng ký thực tế
-            // this.$router.push('/login')
             console.log('Register data:', this.form)
         }
     }
@@ -247,7 +238,6 @@ export default {
 </script>
 
 <style scoped>
-/* ===== FONT ===== */
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 * {
@@ -263,7 +253,6 @@ export default {
     background: #f0f2f5;
 }
 
-/* ===== LEFT (giữ nguyên từ DangNhap) ===== */
 .left-panel {
     width: 42%;
     background: linear-gradient(135deg, #1a1f5e 0%, #2563eb 55%, #06b6d4 100%);
@@ -303,9 +292,7 @@ export default {
     line-height: 1;
 }
 
-.brand-title span {
-    color: #7dd3fc;
-}
+.brand-title span { color: #7dd3fc; }
 
 .brand-sub {
     font-size: 15px;
@@ -354,28 +341,10 @@ export default {
     border: 1px solid rgba(255, 255, 255, .08);
 }
 
-.c1 {
-    width: 320px;
-    height: 320px;
-    bottom: -100px;
-    right: -100px;
-}
+.c1 { width: 320px; height: 320px; bottom: -100px; right: -100px; }
+.c2 { width: 200px; height: 200px; top: -60px; right: 20px; }
+.c3 { width: 120px; height: 120px; bottom: 80px; left: -40px; }
 
-.c2 {
-    width: 200px;
-    height: 200px;
-    top: -60px;
-    right: 20px;
-}
-
-.c3 {
-    width: 120px;
-    height: 120px;
-    bottom: 80px;
-    left: -40px;
-}
-
-/* ===== RIGHT ===== */
 .right-panel {
     flex: 1;
     display: flex;
@@ -414,7 +383,6 @@ export default {
     margin-bottom: 1.4rem;
 }
 
-/* Two columns */
 .row-2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -433,6 +401,34 @@ export default {
     margin-bottom: 6px;
 }
 
+/* ===== Radio group ===== */
+.radio-group {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-top: 2px;
+}
+
+.radio-item {
+    display: flex !important;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #374151 !important;
+    margin-bottom: 0 !important;
+}
+
+.radio-item input[type="radio"] {
+    width: 15px;
+    height: 15px;
+    accent-color: #2563eb;
+    cursor: pointer;
+    margin: 0;
+}
+
+/* ===== Input ===== */
 .input-wrap {
     position: relative;
     display: flex;
@@ -448,8 +444,7 @@ export default {
     transition: color .2s;
 }
 
-.input-wrap input,
-.input-wrap select {
+.input-wrap input {
     width: 100%;
     height: 44px;
     border: 1.5px solid #e2e8f0;
@@ -461,26 +456,19 @@ export default {
     background: #f8fafc;
     outline: none;
     transition: all .2s;
-    appearance: none;
 }
 
-.input-wrap input::placeholder {
-    color: #cbd5e1;
-}
+.input-wrap input::placeholder { color: #cbd5e1; }
 
-.input-wrap input:focus,
-.input-wrap select:focus {
+.input-wrap input:focus {
     border-color: #2563eb;
     background: #fff;
     box-shadow: 0 0 0 3px rgba(37, 99, 235, .1);
 }
 
-.field-group.focused .input-icon {
-    color: #2563eb;
-}
+.field-group.focused .input-icon { color: #2563eb; }
 
-.field-group.error .input-wrap input,
-.field-group.error .input-wrap select {
+.field-group.error .input-wrap input {
     border-color: #ef4444;
     background: #fff5f5;
 }
@@ -504,11 +492,8 @@ export default {
     padding: 0;
 }
 
-.toggle-pass:hover {
-    color: #2563eb;
-}
+.toggle-pass:hover { color: #2563eb; }
 
-/* Strength */
 .strength-bar {
     display: flex;
     gap: 4px;
@@ -523,17 +508,9 @@ export default {
     transition: background .3s;
 }
 
-.strength-bar span.w {
-    background: #ef4444;
-}
-
-.strength-bar span.m {
-    background: #f59e0b;
-}
-
-.strength-bar span.s {
-    background: #22c55e;
-}
+.strength-bar span.w { background: #ef4444; }
+.strength-bar span.m { background: #f59e0b; }
+.strength-bar span.s { background: #22c55e; }
 
 .strength-label {
     font-size: 11px;
@@ -541,37 +518,6 @@ export default {
     margin-top: 3px;
 }
 
-/* Terms */
-.terms-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    margin: 4px 0 6px;
-}
-
-.terms-row input[type="checkbox"] {
-    width: 15px;
-    height: 15px;
-    accent-color: #2563eb;
-    margin-top: 2px;
-    cursor: pointer;
-    flex-shrink: 0;
-}
-
-.terms-row label {
-    font-size: 12px;
-    color: #475569;
-    cursor: pointer;
-    line-height: 1.5;
-}
-
-.terms-row a {
-    color: #2563eb;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-/* Button */
 .btn-login {
     width: 100%;
     height: 48px;
@@ -612,42 +558,10 @@ export default {
     color: #dc2626;
 }
 
-.login-link {
-    text-align: center;
-    font-size: 13px;
-    color: #64748b;
-    margin-top: 14px;
-}
-
-.login-link a {
-    color: #2563eb;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.login-link a:hover {
-    text-decoration: underline;
-}
-
-/* Responsive */
 @media (max-width: 768px) {
-    .login-page {
-        flex-direction: column;
-    }
-
-    .left-panel {
-        width: 100%;
-        padding: 2rem;
-        min-height: 180px;
-    }
-
-    .brand-sub,
-    .feature-list {
-        display: none;
-    }
-
-    .row-2 {
-        grid-template-columns: 1fr;
-    }
+    .login-page { flex-direction: column; }
+    .left-panel { width: 100%; padding: 2rem; min-height: 180px; }
+    .brand-sub, .feature-list { display: none; }
+    .row-2 { grid-template-columns: 1fr; }
 }
 </style>

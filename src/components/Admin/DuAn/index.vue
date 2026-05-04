@@ -14,23 +14,11 @@
                                 <input type="text" class="form-control" placeholder="Nhập tên dự án">
                             </div>
                             <div class="col-12 col-sm-6 col-md-4 col-lg">
-                                <label class="form-label mb-1"><b>Trạng thái</b></label>
-                                <select class="form-select" aria-label="Default select example">
-                                    <option selected>Đang làm</option>
-                                    <option value="1">Hoàn thành</option>
-                                    <option value="2">Tạm ngưng</option>
-                                    <option value="3">Đã hủy</option>
-                                </select>
+                                <label class="form-label mb-1"><b>Quản lý phụ trách</b></label>
+                                <input type="text" class="form-control" placeholder="Nhập tên quản lý">
                             </div>
 
-                            <div class="col-12 col-sm-6 col-md-4 col-lg">
-                                <label class="form-label mb-1"><b>Từ ngày</b></label>
-                                <input type="date" class="form-control" placeholder="Nhập ngày bắt đầu">
-                            </div>
-                            <div class="col-12 col-sm-6 col-md-4 col-lg">
-                                <label class="form-label mb-1"><b>Đến ngày</b></label>
-                                <input type="date" class="form-control" placeholder="Nhập ngày kết thúc">
-                            </div>
+                            
                             <div class="col-12 col-sm-6 col-md-4 col-lg-auto d-flex gap-2">
                                 <button type="button" class="btn btn-secondary flex-fill flex-lg-grow-0">
                                     <i class="fa-solid fa-arrow-rotate-right me-1"></i>Làm mới
@@ -336,9 +324,6 @@
                     <div class="row gx-3">
                         <div class="col-lg-6">
 
-                            <label class="mt-2"><b>Mã dự án</b></label>
-                            <input type="text" class="form-control" placeholder="">
-
                             <label class="mt-2"><b>Tên dự án</b></label>
                             <input type="text" class="form-control" placeholder="">
 
@@ -435,31 +420,31 @@
                                     <ul class="list-group list-group-flush">
                                         <li class="list-group-item d-flex align-items-center">
                                             <input class="form-check-input mb-2 me-3" type="checkbox">
-                                            Nhiệm vụ: <span class="text-primary ms-2">  Testing</span>
+                                            Nhiệm vụ: <span class="text-primary ms-2"> Testing</span>
                                         </li>
                                         <li class="list-group-item d-flex align-items-center">
                                             <input class="form-check-input mb-2 me-3" type="checkbox">
-                                            Nhiệm vụ: <span class="text-primary ms-2">  Frontend</span>
+                                            Nhiệm vụ: <span class="text-primary ms-2"> Frontend</span>
                                         </li>
                                         <li class="list-group-item d-flex align-items-center">
                                             <input class="form-check-input mb-2 me-3" type="checkbox">
-                                            Nhiệm vụ: <span class="text-primary ms-2">  Backend</span>
+                                            Nhiệm vụ: <span class="text-primary ms-2"> Backend</span>
                                         </li>
                                         <li class="list-group-item d-flex align-items-center">
                                             <input class="form-check-input mb-2 me-3" type="checkbox">
-                                            Nhiệm vụ: <span class="text-primary ms-2">  Design</span>
+                                            Nhiệm vụ: <span class="text-primary ms-2"> Design</span>
                                         </li>
                                         <li class="list-group-item d-flex align-items-center">
                                             <input class="form-check-input mb-2 me-3" type="checkbox">
-                                            Nhiệm vụ: <span class="text-primary ms-2">  Documentation</span>
+                                            Nhiệm vụ: <span class="text-primary ms-2"> Documentation</span>
                                         </li>
                                         <li class="list-group-item d-flex align-items-center">
                                             <input class="form-check-input mb-2 me-3" type="checkbox">
-                                            Nhiệm vụ: <span class="text-primary ms-2">  Bug Fixing</span>
+                                            Nhiệm vụ: <span class="text-primary ms-2"> Bug Fixing</span>
                                         </li>
                                         <li class="list-group-item d-flex align-items-center">
                                             <input class="form-check-input mb-2 me-3" type="checkbox">
-                                            Nhiệm vụ: <span class="text-primary ms-2">  Analysis</span>
+                                            Nhiệm vụ: <span class="text-primary ms-2"> Analysis</span>
                                         </li>
                                     </ul>
                                 </div>

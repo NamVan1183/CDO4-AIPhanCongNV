@@ -75,7 +75,7 @@
         </div>
       </div>
       <div class="col-lg-5">
-        <div class="card" style="width: 100%; height: 250px;">
+        <div class="card" style="width: 100%; height: 180px;">
           <div class="card-header bg-light">
             <i class="fa-regular fa-bell"></i> Danh sách dự án đã hoàn thành
           </div>

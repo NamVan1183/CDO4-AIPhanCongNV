@@ -32,6 +32,10 @@ const routes = [
         component: () => import('../components/Admin/AIphanCong/index.vue'),
     },
     {
+        path: '/admin/Bao-cao',
+        component: () => import('../components/Admin/BaoCao/index.vue'),
+    },
+    {
         path: '/admin/dang-nhap',
         component: () => import('../components/Admin/DangNhap/index.vue'),
         meta: { 

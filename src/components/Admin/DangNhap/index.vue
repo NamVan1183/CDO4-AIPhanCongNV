@@ -70,7 +70,9 @@
                         </div>
                         <span class="err-msg" v-if="errors.password">{{ errors.password }}</span>
                     </div>
-
+                    <router-link to="/admin/dang-ky">
+                        <p class="mb-2"><a href="#" class="link-underline-light">Đăng ký tài khoản</a></p>
+                    </router-link>
                     <!-- Options -->
                     <!-- <div class="form-options">
                         <label class="remember-me">
